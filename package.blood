@@ -1,0 +1,5 @@
+Package {
+    name: "will-of-the-necropolis"
+    version: "0.1.0"
+    entry: "will_of_the_necropolis.main"
+}
