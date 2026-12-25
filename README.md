@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Will of the Necropolis" width="280"></p>
+
 # Will of the Necropolis
 
 **Status:** PROPOSED — named and mapped
