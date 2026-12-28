@@ -1,0 +1,27 @@
+name: will-of-the-necropolis
+version: 0.1.0
+status: cast
+purpose: The degraded-mode guard — read probe results, render the mode (full, degraded, last stand), issue fallback and hold orders, and name any fallen probe that has no declared fallback as a breach.
+capabilities:
+  - std.sys.Stdio
+prohibited:
+  - network
+  - filesystem
+  - environment
+  - signing
+  - transaction_submission
+deterministic: true
+inputs:
+  stdin: "the first line is 'will: floor=<n>'; then 'probe <name> ok|down' and 'fallback <name> <target>' lines"
+outputs:
+  stdout: "WILL health=<h> mode=<full|degraded|last_stand>, then FALLBACK and HOLD orders, or BREACH lines; closes THE WILL HOLDS or THE WILL BREAKS"
+  exit_code: 0 when the will holds, 1 on any breach, 2 on a malformed declaration
+limits:
+  input_bytes: 1048576
+  execution_ms: 1000
+verification:
+  unit_tests: { required: true, result: "pass, 4 of 4 — full, degraded, last stand, the breach" }
+  negative_tests: { required: true, result: "pass, a fallen probe with no declared fallback is named as a BREACH and the exit is 1" }
+  property_tests: { required: true, result: "pass, 50 randomized stands matched the reference exactly at the cast" }
+  independent_implementation: { required: true, result: "pass, an independent Python implementation matched modes, orders, breaches, and exit codes on the 50 randomized stands at the cast" }
+  independent_review: { required: true, result: pending }

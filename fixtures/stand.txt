@@ -1,0 +1,4 @@
+will: floor=35
+probe api ok
+probe db down
+fallback db cached
